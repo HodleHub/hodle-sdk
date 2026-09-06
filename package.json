@@ -1,0 +1,72 @@
+{
+  "name": "@hodle/sdk",
+  "version": "0.1.0",
+  "description": "Official Node.js and TypeScript SDK for the Hodle API.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.11.1",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HodleHub/hodle-sdk.git"
+  },
+  "homepage": "https://docs.hodle.com.br/",
+  "bugs": {
+    "url": "https://github.com/HodleHub/hodle-sdk/issues"
+  },
+  "keywords": [
+    "hodle",
+    "pix",
+    "stablecoin",
+    "bitcoin",
+    "payments",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "generate": "openapi-typescript ./openapi/openapi.json -o src/generated/openapi.ts",
+    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "lint:fix": "eslint 'src/**/*.{ts,tsx}' --fix",
+    "pack": "pnpm build && npm pack",
+    "prepublishOnly": "pnpm generate && pnpm lint && pnpm test && pnpm build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@types/node": "^24.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.43.0",
+    "@typescript-eslint/parser": "^8.43.0",
+    "eslint": "^9.35.0",
+    "eslint-plugin-prettier": "^5.5.4",
+    "globals": "^16.4.0",
+    "openapi-typescript": "^7.9.1",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.43.0",
+    "vitest": "^3.2.4"
+  }
+}
