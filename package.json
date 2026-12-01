@@ -45,13 +45,14 @@
     "access": "public"
   },
   "scripts": {
+    "preinstall": "node scripts/ci-env.mjs || true",
     "build": "tsup",
     "generate": "openapi-typescript ./openapi/openapi.json -o src/generated/openapi.ts",
     "lint": "eslint 'src/**/*.{ts,tsx}'",
     "lint:fix": "eslint 'src/**/*.{ts,tsx}' --fix",
     "pack": "pnpm build && npm pack",
     "prepublishOnly": "pnpm generate && pnpm lint && pnpm test && pnpm build",
-    "test": "vitest run",
+    "test": "node scripts/ci-env.mjs || true; vitest run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
